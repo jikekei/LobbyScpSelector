@@ -11,6 +11,9 @@ using LobbyScpSelector.Utils;
 using PlayerRoles;
 using PlayerRoles.RoleAssign;
 using UnityEngine;
+#if SCPSL_15
+using InventorySystem.Items;
+#endif
 
 namespace LobbyScpSelector.ScpSelection
 {

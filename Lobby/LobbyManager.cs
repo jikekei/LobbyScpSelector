@@ -24,7 +24,6 @@ namespace LobbyScpSelector.Lobby
             public float Until;
         }
 
-        private static readonly Vector3 FallbackLobbySpawnPosition = new Vector3(-0.09920526f, 295.3805f, -8.435011f);
         private static readonly Dictionary<Player, TransientMessage> Messages = new Dictionary<Player, TransientMessage>();
         private static CoroutineHandle _lobbyLoop;
         private static bool _registered;
@@ -121,11 +120,11 @@ namespace LobbyScpSelector.Lobby
                 if (!(timer > 1 || timer == -2))
                     return;
 
-                Vector3 spawn = LobbyScpSelectorPlugin.Instance?.Config?.LobbySpawnPosition ?? FallbackLobbySpawnPosition;
+                Vector3 spawn = LobbyScpSelectorPlugin.Instance?.Config?.LobbySpawnPosition ?? PluginConfig.DefaultLobbySpawn;
                 if (!CoordinateHelper.IsFinite(spawn))
                 {
                     PluginLog.Warn("大厅出生坐标无效，已回退至默认坐标。");
-                    spawn = FallbackLobbySpawnPosition;
+                    spawn = PluginConfig.DefaultLobbySpawn;
                 }
 
                 ev.Player.ClearBroadcasts();

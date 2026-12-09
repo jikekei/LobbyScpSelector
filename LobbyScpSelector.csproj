@@ -6,25 +6,31 @@
     <RootNamespace>LobbyScpSelector</RootNamespace>
     <AssemblyName>LobbyScpSelector</AssemblyName>
     <OutputType>Library</OutputType>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tmp\**;outputs\**</DefaultItemExcludes>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
     <GameManagedDirectory Condition="'$(GameManagedDirectory)' == ''">C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</GameManagedDirectory>
+    <Scpsl15 Condition="Exists('$(GameManagedDirectory)\Northwood.SCPSL.dll')">true</Scpsl15>
+    <DefineConstants Condition="'$(Scpsl15)' == 'true'">$(DefineConstants);SCPSL_15</DefineConstants>
     <PluginDependencyDirectory Condition="'$(PluginDependencyDirectory)' == ''">C:\Users\Administrator\Desktop\项目\huanmengyinghecajiang0\PluginDependencies</PluginDependencyDirectory>
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="0Harmony">
+    <Reference Include="0Harmony" Condition="'$(Scpsl15)' != 'true'">
       <HintPath>$(PluginDependencyDirectory)\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="Assembly-CSharp">
+    <Reference Include="Assembly-CSharp" Condition="'$(Scpsl15)' != 'true'">
       <HintPath>$(PluginDependencyDirectory)\Assembly-CSharp-Publicized.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="Assembly-CSharp-firstpass">
+    <Reference Include="Assembly-CSharp-firstpass" Condition="'$(Scpsl15)' != 'true'">
       <HintPath>$(GameManagedDirectory)\Assembly-CSharp-firstpass.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" Condition="'$(Scpsl15)' == 'true'" />
+    <Reference Include="Northwood.SCPSL" HintPath="$(GameManagedDirectory)\Northwood.SCPSL.dll" Private="false" Condition="'$(Scpsl15)' == 'true'" />
+    <Reference Include="DigitalDust" HintPath="$(GameManagedDirectory)\DigitalDust.dll" Private="false" Condition="'$(Scpsl15)' == 'true'" />
     <Reference Include="CommandSystem.Core">
       <HintPath>$(GameManagedDirectory)\CommandSystem.Core.dll</HintPath>
       <Private>false</Private>
@@ -60,9 +66,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="README.md" />
-    <None Include="README_EN.md" />
-    <None Include="translations\zh-CN\config.yml" />
-    <None Include="translations\zh-CN\translations.yml" />
+    <None Update="README.md" />
+    <None Update="README_EN.md" />
+    <None Update="translations\zh-CN\config.yml" />
+    <None Update="translations\zh-CN\translations.yml" />
   </ItemGroup>
 </Project>

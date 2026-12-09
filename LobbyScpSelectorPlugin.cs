@@ -22,8 +22,12 @@ namespace LobbyScpSelector
         public override string Name => "LobbyScpSelector";
         public override string Description => "Standalone waiting lobby and coin-based SCP selection plugin with in-game coordinate commands and auto-saved configs.";
         public override string Author => "LobbyScpSelector";
-        public override Version Version => new Version(0, 19, 0);
+        public override Version Version => new Version(0, 19, 1);
+#if SCPSL_15
+        public override Version RequiredApiVersion => new Version(1, 2, 0);
+#else
         public override Version RequiredApiVersion => new Version(1, 1, 7);
+#endif
 
         public string ConfigPath => ConfigurationLoader.GetConfigPath(this, ConfigFileName, false);
         public string TranslationPath => ConfigurationLoader.GetConfigPath(this, TranslationFileName, false);

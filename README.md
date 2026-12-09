@@ -33,6 +33,10 @@
 
 ---
 
+### SCP:SL 15.0 Public Beta
+
+使用针对 15.0 构建的 LobbyScpSelector.dll（LabAPI 1.2.0），并将压缩包的 0Harmony.dll 放入同一作用域的 LabAPI 依赖目录。默认大厅与七枚硬币已移至新地表仓库。未修改的旧默认布局会在加载时切换；自定义坐标不会被覆盖，升级后请用 lobbyspawn / scpcoin 复查。已有 config.yml 和 translations.yml 请保留。旧版游戏请继续使用对应的旧版 DLL。
+
 ## 可选：游戏内调整点位
 
 默认坐标已可直接开玩；如需微调位置，在管理控制台（RA）输入以下指令即可**自动生效并保存**，无需手动编辑 YAML：

@@ -33,6 +33,10 @@ All player-facing in-game strings live in `translations.yml` (generated alongsid
 
 ---
 
+### SCP:SL 15.0 Public Beta
+
+Use the 15.0 build of LobbyScpSelector.dll (LabAPI 1.2.0) with the bundled 0Harmony.dll in the matching LabAPI dependencies directory. The default lobby and seven coins move to the new Surface warehouse. Unmodified legacy layouts migrate at load time; custom positions remain unchanged. Check custom positions with lobbyspawn and scpcoin after upgrading. Keep existing config.yml and translations.yml. Use the previous DLL for older game builds.
+
 ## Optional: In-Game Repositioning
 
 Everything works out of the box. If you want to customize positions later, run these Remote Admin commands to **apply and auto-save** immediately:
